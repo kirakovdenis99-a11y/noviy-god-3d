@@ -589,6 +589,7 @@ const SHOPI_X=[],SHOPI_Z=[];
 for(let k=0;k<SHOPS.length;k++){SHOPI_X.push(1020+(k%4)*34);SHOPI_Z.push(60+Math.floor(k/4)*36);}
 const road2=(w,l,x,y,z,ry)=>{const g=new THREE.PlaneGeometry(w,l),u=g.attributes.uv;for(let i=0;i<4;i++)u.setY(i,u.getY(i)*l/14);const m=new THREE.Mesh(g,mRoad);m.rotation.set(-PI/2,0,ry);m.position.set(x,y,z);m.receiveShadow=true;scene.add(m)};
 const slab2=(x0,x1,z0,z1)=>put(mPave,box(x1-x0,1,z1-z0,.125),M((x0+x1)/2,-.35,(z0+z1)/2));
+const stillNpc=(o,x,z,ry)=>{const p=person(o);p.g.position.set(x,.15,z);p.g.rotation.y=ry;npcs.push({...p,w:{k:'still'},x,z,r:.5,stop:0,sp:0,ry})};
 function enterBuilding(label,ix,iz){G.inInt=true;G.savedX=P.x;G.savedZ=P.z;P.x=ix;P.z=iz;P.y=.15;P.vx=P.vz=0;cam.yaw=0;near=null;toast('Вы вошли: '+label);}
 function exitBuilding(){G.inInt=false;P.x=G.savedX;P.z=G.savedZ;P.y=.15;P.vx=P.vz=0;near=null;toast('Вы вышли.');}
 /* дорога на север */
@@ -609,8 +610,8 @@ row(7,120,(c,w)=>building((92+c),498,0,w,12,floor(rr(3,5)),{side:1}));
   Pp(mTrim,box(2.4,.18,1.4),0,3.1,5.96,0x3b4350);Pp(signTex('ДОМ','#27406b'),new THREE.PlaneGeometry(2.4,.42),0,2.9,6.02,0xffffff);
   Pp(mGlowC,box(1.5,.5,.12),0,2.9,5.9,0xffc873,0,0,0,1.5);
   const mt=new THREE.Mesh(firGeo(300,4.2,1.35,.9),mTrim);mt.position.set(-5,1.5,-3.5);scene.add(mt);
-  still({coat:0x274a7c,pants:0x20242e,boots:0x2a1c16,skin:0xf0c3a2,hair:0x2a1a12,hat:0x24508c,hat2:0xf6f0e2,scarf:0xf2b93b,glove:0x24508c,long:true},-2.5,1.35,-3,{ry:-.2});
-  still({coat:0xb3182b,pants:0x5a1420,boots:0xf0f0f0,skin:0xf0bfa0,hair:0xf6f8fc,hat:0xb3182b,hat2:0xf6f8fc,scarf:0xf6f8fc,glove:0xf6f8fc,long:true,beard:true},2.5,1.35,-3,{ry:PI-.2});
+  stillNpc({coat:0x274a7c,pants:0x20242e,boots:0x2a1c16,skin:0xf0c3a2,hair:0x2a1a12,hat:0x24508c,hat2:0xf6f0e2,scarf:0xf2b93b,glove:0x24508c,long:true},-2.5,1.35,-3,-.2);
+  stillNpc({coat:0xb3182b,pants:0x5a1420,boots:0xf0f0f0,skin:0xf0bfa0,hair:0xf6f8fc,hat:0xb3182b,hat2:0xf6f8fc,scarf:0xf6f8fc,glove:0xf6f8fc,long:true,beard:true},2.5,1.35,-3,PI-.2);
   const ep=B.clone().multiply(M(0,.15,5.9));interact.push({x:ep.x,z:ep.z,r:2.2,label:'ВЫХОД',fn(){exitBuilding()}});
   WB(-8.2,-7.8,-6.2,6.2,3);WB(7.8,8.2,-6.2,6.2,3);WB(-8,-1.3,5.8,6.2,3);WB(1.3,8,5.8,6.2,3);WB(-8,8,-6.2,-5.8,3);
   Pp(mSnow,box(16.4,.2,12.4),0,.1,-6,SNOW);
