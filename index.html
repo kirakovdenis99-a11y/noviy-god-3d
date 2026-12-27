@@ -587,11 +587,13 @@ flush();
 const HOMEI_X=850,HOMEI_Z=0;
 const SHOPI_X=[],SHOPI_Z=[];
 for(let k=0;k<SHOPS.length;k++){SHOPI_X.push(1020+(k%4)*34);SHOPI_Z.push(60+Math.floor(k/4)*36);}
+const road2=(w,l,x,y,z,ry)=>{const g=new THREE.PlaneGeometry(w,l),u=g.attributes.uv;for(let i=0;i<4;i++)u.setY(i,u.getY(i)*l/14);const m=new THREE.Mesh(g,mRoad);m.rotation.set(-PI/2,0,ry);m.position.set(x,y,z);m.receiveShadow=true;scene.add(m)};
+const slab2=(x0,x1,z0,z1)=>put(mPave,box(x1-x0,1,z1-z0,.125),M((x0+x1)/2,-.35,(z0+z1)/2));
 function enterBuilding(label,ix,iz){G.inInt=true;G.savedX=P.x;G.savedZ=P.z;P.x=ix;P.z=iz;P.y=.15;P.vx=P.vz=0;cam.yaw=0;near=null;toast('Вы вошли: '+label);}
 function exitBuilding(){G.inInt=false;P.x=G.savedX;P.z=G.savedZ;P.y=.15;P.vx=P.vz=0;near=null;toast('Вы вышли.');}
 /* дорога на север */
-road(14,260,0,.02,454,0);
-slab(-240,240,324,560);
+road2(14,260,0,.02,454,0);
+slab2(-240,240,324,560);
 for(let i=0;i<60;i++){const s=pick([-1,1]);add('drift',M(s*rr(8,220),.1,rr(330,550),rnd()*6,0,0,rr(.4,.8),rr(.25,.5),rr(.7,1.4)))}
 for(let i=0;i<24;i++)lamp(rr(-220,220)*sin(rnd()*TAU),rr(330,550));
 row(9,170,(c,w,i)=>{const h=i===4;building(-17,358+c,PI/2,w,13,h?5:floor(rr(2,5)),{home:h,side:i===0?1:0,col:h?0xd9a65c:undefined})});
