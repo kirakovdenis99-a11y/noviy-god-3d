@@ -584,6 +584,7 @@ function rayMat(){return rayMat.m??=new THREE.ShaderMaterial({transparent:true,d
 flush();
 
 /* ───────── НОВЫЙ БОЛЬШОЙ РАЙОН (к старому, не удаляя) + машина + достопримечательности ───────── */
+const myCar={x:18,y:.15,z:220,ry:-PI/2,v:0,obj:null,wrap:null,L:2.2};
 const HOMEI_X=850,HOMEI_Z=0;
 const SHOPI_X=[],SHOPI_Z=[];
 for(let k=0;k<SHOPS.length;k++){SHOPI_X.push(1020+(k%4)*34);SHOPI_Z.push(60+Math.floor(k/4)*36);}
@@ -815,7 +816,6 @@ function sfx(k,dist=0){
 /* ───────── состояние и ввод ───────── */
 const G={on:false,phone:false,left:300,got:0,given:false,midnight:false,boost:0,throwK:1,ride:null,show:0,runBtn:false,cd:0,fcd:0,walkOut:0,inInt:false,savedX:0,savedZ:0,car:null};
 const P={x:-12.4,y:.15,z:home,vx:0,vz:0,vy:0,ry:PI/2,air:false};
-const myCar={x:18,y:.15,z:220,ry:-PI/2,v:0,obj:null,wrap:null,L:2.2};
 const cam={yaw:-.75,pitch:.2,d:5.6,real:5.6,idle:0};
 const keys={},stick={x:0,y:0,id:null};
 const typing=e=>e.code==='Tab';
@@ -856,7 +856,7 @@ $('goPhone').onclick=()=>start(true);$('goPc').onclick=()=>start(false);
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),4200)}
 let talk=null;function say(n,t,s=4){talk={n,t:s};$('toast').classList.remove('on');$('say').textContent=t;$('say').hidden=false}
 function goal(){$('gifts').textContent=`Подарки ${G.got}/12`;$('goal').textContent=G.given?(G.midnight?'С Новым годом! Гуляйте, катайтесь на машине и смотрите достопримечательности.':'Подарки у Деда Мороза. Ждите бой курантов!'):G.got<12?(G.midnight?'Полночь наступила, но дети ещё ждут подарки.':'Найдите 12 подарков до полуночи. На новой карте есть машина и достопримечательности.'):'Все подарки собраны! Отнесите их Деду Морозу к ёлке.'}
-function jump(){if(G.on&&!P.air&&G.ride==null){P.vy=6.2;P.air=true}}
+function jump(){if(G.on&&!P.air&&G.ride==null&&!G.car){P.vy=6.2;P.air=true}}
 function throwBall(){
   if(!G.on||G.cd>0||G.ride!=null||G.car)return;G.cd=.35;P.ry=cam.yaw+PI;hero.throwT=.3;const m=new THREE.Mesh(ballG,ballM);m.castShadow=true;scene.add(m);const c=cos(cam.pitch-.12),v=17*G.throwK;
   balls.push({m,x:P.x-sin(cam.yaw)*.6,y:P.y+1.5,z:P.z-cos(cam.yaw)*.6,vx:-sin(cam.yaw)*v*c,vy:3.4-sin(cam.pitch-.12)*v*.6,vz:-cos(cam.yaw)*v*c,l:4});
